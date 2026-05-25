@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: wordpress-production
+resources:
+  - ../../base
+  - namespace.yaml
+  - secret.yaml
+  - hpa.yaml
+patches:
+  - path: mariadb-patch.yaml
+    target:
+      kind: MariaDB
+      name: wordpress-mariadb
+  - path: deployment-patch.yaml
+    target:
+      kind: Deployment
+      name: wordpress
+  - patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: app.local
+    target:
+      kind: Ingress
+      name: wordpress

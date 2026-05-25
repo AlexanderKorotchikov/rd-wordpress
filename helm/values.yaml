@@ -1,0 +1,50 @@
+## Bitnami WordPress Helm chart values
+## Chart: oci://registry-1.docker.io/bitnamicharts/wordpress
+
+wordpressUsername: admin
+wordpressPassword: "wp_admin_pass_123"
+wordpressEmail: admin@example.com
+wordpressBlogName: "My WordPress Site"
+
+## Use our custom image from Docker Hub instead of the default Bitnami image
+# image:
+#   registry: docker.io
+#   repository: YOUR_DOCKERHUB_USERNAME/wordpress-custom
+#   tag: latest
+#   pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  nodePorts:
+    http: "30080"
+
+## Persistence for WordPress files
+persistence:
+  enabled: true
+  size: 5Gi
+
+## Built-in MariaDB (Bitnami)
+mariadb:
+  enabled: true
+  auth:
+    database: wordpress
+    username: wp_user
+    password: "wp_pass_123"
+    rootPassword: "root_pass_123"
+  primary:
+    persistence:
+      enabled: true
+      size: 5Gi
+
+## Disable external DB (we use built-in MariaDB above)
+externalDatabase:
+  enabled: false
+
+## Resource limits (adjust for your cluster)
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

@@ -1,0 +1,21 @@
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: MariaDB
+metadata:
+  name: wordpress-mariadb
+spec:
+  storage:
+    size: 5Gi
+  resources:
+    requests:
+      cpu: 200m
+      memory: 512Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+  myCnf: |
+    [mysqld]
+    innodb_buffer_pool_size=256M
+    max_connections=100
+    query_cache_size=0
+    slow_query_log=1
+    long_query_time=2
